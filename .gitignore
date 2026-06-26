@@ -1,0 +1,6 @@
+.htaccess
+index.php
+.env
+vendor/
+application/config/database.php
+application/config/config.php

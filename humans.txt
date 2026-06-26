@@ -1,0 +1,9 @@
+/* TEAM */
+Developer: Tim Kedaiku Dev
+Website: https://kedaiku.id
+Twitter: @kedaiku_id
+From: Indonesia
+
+/* SITE */
+Standards: HTML5, CSS3, PHP
+Software: CodeIgniter

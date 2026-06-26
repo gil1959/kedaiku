@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Under Construction</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  body {
+    background: #f5f7ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    padding: 24px 16px 32px;
+  }
+
+  .scene {
+    width: 100%;
+    max-width: 780px;
+  }
+
+  .scene svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @keyframes spin      { to { transform: rotate(360deg); } }
+  @keyframes spin-rev  { to { transform: rotate(-360deg); } }
+  @keyframes float-y   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes float-pencil { 0%,100% { transform: translateY(0) rotate(-30deg); } 50% { transform: translateY(-6px) rotate(-30deg); } }
+  @keyframes wrench-sw { 0%,100% { transform: rotate(-15deg); } 50% { transform: rotate(10deg); } }
+  @keyframes blink-lt  { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+  @keyframes prog      { from { width: 0; } to { width: 72%; } }
+  @keyframes pdot      { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.65; } }
+
+  .gear-bg      { animation: spin     12s linear infinite; transform-origin: 108px 240px; }
+  .gear-bg-rev  { animation: spin-rev 16s linear infinite; transform-origin: 660px 220px; }
+  .gear-orange  { animation: spin      8s linear infinite; transform-origin: 190px 200px; }
+  .gear-sm      { animation: spin-rev 10s linear infinite; transform-origin: 310px 152px; }
+  .float-group  { animation: float-y    3s ease-in-out infinite; }
+  .pencil-group { animation: float-pencil 3.5s ease-in-out infinite; }
+  .bulb-anim    { animation: blink-lt  2.5s ease-in-out infinite; }
+  .wrench-anim  { animation: wrench-sw 1.8s ease-in-out infinite; transform-origin: 40px 130px; }
+  .prog-fill    { animation: prog      2.5s ease-out forwards; }
+  .dot1 { animation: pdot 1.2s ease-in-out 0s   infinite; }
+  .dot2 { animation: pdot 1.2s ease-in-out 0.4s infinite; }
+  .dot3 { animation: pdot 1.2s ease-in-out 0.8s infinite; }
+
+  .text-block {
+    text-align: center;
+    margin-top: 4px;
+    padding: 0 12px;
+  }
+
+  h1 {
+    font-size: clamp(1.35rem, 4vw, 2rem);
+    font-weight: 700;
+    color: #1a2340;
+    letter-spacing: -0.4px;
+    margin-top: 6px;
+  }
+
+  p.sub {
+    font-size: clamp(0.82rem, 2.5vw, 0.95rem);
+    color: #6b7a99;
+    margin-top: 5px;
+    letter-spacing: 0.01em;
+  }
+
+  .dots-loader {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .dots-loader span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff6b2b;
+    display: inline-block;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 16px 12px 24px; justify-content: flex-start; padding-top: 32px; }
+    .dots-loader span { width: 7px; height: 7px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gear-bg, .gear-bg-rev, .gear-orange, .gear-sm,
+    .float-group, .pencil-group, .bulb-anim, .wrench-anim,
+    .prog-fill, .dot1, .dot2, .dot3 { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+<svg viewBox="0 0 780 530" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Under Construction illustration">
+
+  <!-- BIG GEAR BACK LEFT -->
+  <g class="gear-bg">
+    <path fill="#d0d8f0" d="M108,190 l8,-14 14,8 8,-8 -8,-14 14,-8 8,14 h16 l8,-14 14,8 -8,14 8,8 14,-8 8,14 -14,8 v16 l14,8 -8,14 -14,-8 -8,8 8,14 -14,8 -8,-14 h-16 l-8,14 -14,-8 8,-14 -8,-8 -14,8 -8,-14 14,-8 v-16 z"/>
+    <circle cx="108" cy="240" r="22" fill="#f5f7ff" stroke="#d0d8f0" stroke-width="2"/>
+    <circle cx="108" cy="240" r="8" fill="#d0d8f0"/>
+  </g>
+
+  <!-- BIG GEAR BACK RIGHT -->
+  <g class="gear-bg-rev">
+    <path fill="#c8d4ee" d="M660,168 l9,-16 16,9 9,-9 -9,-16 16,-9 9,16 h18 l9,-16 16,9 -9,16 9,9 16,-9 9,16 -16,9 v18 l16,9 -9,16 -16,-9 -9,9 9,16 -16,9 -9,-16 h-18 l-9,16 -16,-9 9,-16 -9,-9 -16,9 -9,-16 16,-9 v-18 z"/>
+    <circle cx="660" cy="220" r="26" fill="#f5f7ff" stroke="#c8d4ee" stroke-width="2"/>
+    <circle cx="660" cy="220" r="10" fill="#c8d4ee"/>
+  </g>
+
+  <!-- MONITOR BODY -->
+  <rect x="165" y="148" width="420" height="260" rx="14" fill="#1a2340"/>
+  <rect x="178" y="160" width="394" height="236" rx="8" fill="#243060"/>
+  <rect x="185" y="167" width="380" height="222" rx="6" fill="#1e2a54"/>
+  <!-- browser bar -->
+  <rect x="185" y="167" width="380" height="32" rx="6" fill="#16213e"/>
+  <circle cx="202" cy="183" r="5" fill="#ff5f57"/>
+  <circle cx="218" cy="183" r="5" fill="#febc2e"/>
+  <circle cx="234" cy="183" r="5" fill="#28c840"/>
+  <rect x="248" y="176" width="200" height="14" rx="7" fill="#2a3560"/>
+  <rect x="254" y="179" width="80"  height="8"  rx="4" fill="#3a4880"/>
+  <!-- content lines -->
+  <rect x="195" y="210" width="360" height="18" rx="4" fill="#ff6b2b" opacity="0.9"/>
+  <rect x="195" y="235" width="280" height="12" rx="4" fill="#ffc107" opacity="0.9"/>
+  <rect x="195" y="254" width="220" height="10" rx="4" fill="#ffc107" opacity="0.7"/>
+  <rect x="195" y="210" width="0"   height="18" rx="4" fill="white"   opacity="0.18" class="prog-fill"/>
+  <!-- code block -->
+  <rect x="195" y="276" width="170" height="105" rx="6" fill="#162044"/>
+  <rect x="198" y="282" width="12" height="2" rx="1" fill="#ff5f57"  opacity="0.6"/>
+  <rect x="213" y="282" width="12" height="2" rx="1" fill="#febc2e"  opacity="0.6"/>
+  <rect x="228" y="282" width="12" height="2" rx="1" fill="#28c840"  opacity="0.6"/>
+  <rect x="200" y="292" width="60" height="5" rx="2" fill="#ff6b2b"  opacity="0.7"/>
+  <rect x="265" y="292" width="30" height="5" rx="2" fill="#4fc3f7"  opacity="0.7"/>
+  <rect x="208" y="303" width="40" height="5" rx="2" fill="#b39ddb"  opacity="0.7"/>
+  <rect x="253" y="303" width="50" height="5" rx="2" fill="#80cbc4"  opacity="0.7"/>
+  <rect x="208" y="314" width="80" height="5" rx="2" fill="#4fc3f7"  opacity="0.7"/>
+  <rect x="200" y="325" width="55" height="5" rx="2" fill="#ff6b2b"  opacity="0.7"/>
+  <rect x="260" y="325" width="35" height="5" rx="2" fill="#80cbc4"  opacity="0.7"/>
+  <rect x="208" y="336" width="70" height="5" rx="2" fill="#b39ddb"  opacity="0.6"/>
+  <rect x="200" y="347" width="45" height="5" rx="2" fill="#4fc3f7"  opacity="0.7"/>
+  <rect x="250" y="347" width="30" height="5" rx="2" fill="#ff6b2b"  opacity="0.6"/>
+  <rect x="284" y="347" width="2"  height="8" rx="1" fill="white"    opacity="0.85" class="dot1"/>
+  <!-- right content block -->
+  <rect x="375" y="276" width="200" height="105" rx="6" fill="#1a2850"/>
+  <rect x="385" y="288" width="120" height="8"  rx="4" fill="#3a5080" opacity="0.8"/>
+  <rect x="385" y="302" width="90"  height="6"  rx="3" fill="#304070" opacity="0.7"/>
+  <rect x="385" y="314" width="140" height="6"  rx="3" fill="#304070" opacity="0.7"/>
+  <rect x="385" y="326" width="60"  height="6"  rx="3" fill="#304070" opacity="0.5"/>
+  <rect x="385" y="348" width="80"  height="22" rx="6" fill="#ff6b2b" opacity="0.85"/>
+  <text x="425" y="363" text-anchor="middle" font-size="9" fill="white" font-family="Arial" font-weight="700">SUBMIT</text>
+  <!-- stand -->
+  <rect x="346" y="408" width="58"  height="18" rx="4" fill="#1a2340"/>
+  <rect x="310" y="422" width="130" height="12" rx="6" fill="#1a2340"/>
+
+  <!-- ORANGE GEAR on monitor left -->
+  <g class="gear-orange">
+    <path fill="#ff6b2b" d="M190,172 l6,-10 10,6 6,-6 -6,-10 10,-6 6,10 h12 l6,-10 10,6 -6,10 6,6 10,-6 6,10 -10,6 v12 l10,6 -6,10 -10,-6 -6,6 6,10 -10,6 -6,-10 h-12 l-6,10 -10,-6 6,-10 -6,-6 -10,6 -6,-10 10,-6 v-12 z"/>
+    <circle cx="190" cy="200" r="14" fill="#fff4ee"/>
+    <circle cx="190" cy="200" r="5"  fill="#ff6b2b"/>
+  </g>
+
+  <!-- SMALL TEAL GEAR top -->
+  <g class="gear-sm">
+    <path fill="#26c6da" d="M310,134 l5,-8 8,5 5,-5 -5,-8 8,-5 5,8 h10 l5,-8 8,5 -5,8 5,5 8,-5 5,8 -8,5 v10 l8,5 -5,8 -8,-5 -5,5 5,8 -8,5 -5,-8 h-10 l-5,8 -8,-5 5,-8 -5,-5 -8,5 -5,-8 8,-5 v-10 z"/>
+    <circle cx="310" cy="152" r="11" fill="#f0feff"/>
+    <circle cx="310" cy="152" r="4"  fill="#26c6da"/>
+  </g>
+
+  <!-- LIGHT BULB -->
+  <g class="bulb-anim float-group" style="transform-origin:268px 110px;">
+    <ellipse cx="268" cy="102" rx="22" ry="24" fill="#ffe082"/>
+    <ellipse cx="268" cy="106" rx="22" ry="20" fill="#ffd54f"/>
+    <line x1="268" y1="74" x2="268" y2="66" stroke="#ffe082" stroke-width="3" stroke-linecap="round"/>
+    <line x1="248" y1="82" x2="242" y2="76" stroke="#ffe082" stroke-width="3" stroke-linecap="round"/>
+    <line x1="288" y1="82" x2="294" y2="76" stroke="#ffe082" stroke-width="3" stroke-linecap="round"/>
+    <line x1="242" y1="102" x2="234" y2="102" stroke="#ffe082" stroke-width="3" stroke-linecap="round"/>
+    <line x1="294" y1="102" x2="302" y2="102" stroke="#ffe082" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="268" cy="100" rx="14" ry="15" fill="#fff59d" opacity="0.7"/>
+    <rect x="260" y="122" width="16" height="5" rx="2" fill="#bdbdbd"/>
+    <rect x="261" y="127" width="14" height="4" rx="2" fill="#9e9e9e"/>
+    <rect x="262" y="131" width="12" height="4" rx="2" fill="#757575"/>
+  </g>
+
+  <!-- PENCIL -->
+  <g class="pencil-group" style="transform-origin:574px 160px;">
+    <rect x="560" y="90"  width="28" height="130" rx="4" fill="#ffc107" transform="rotate(-30 574 160)"/>
+    <polygon points="560,220 588,210 574,250" fill="#f5a623" transform="rotate(-30 574 230)"/>
+    <polygon points="569,230 585,224 574,250" fill="#ffccaa" transform="rotate(-30 574 230)"/>
+    <rect x="560" y="88"  width="28" height="16"  rx="4" fill="#ef5350"  transform="rotate(-30 574 96)"/>
+    <rect x="560" y="104" width="28" height="6"   rx="0" fill="#e6a800"  opacity="0.4" transform="rotate(-30 574 107)"/>
+  </g>
+
+  <!-- STOPWATCH -->
+  <g>
+    <circle cx="670" cy="316" r="36" fill="#e3eaff" stroke="#b0bde0" stroke-width="2"/>
+    <circle cx="670" cy="316" r="30" fill="white"   stroke="#c5cce8" stroke-width="1.5"/>
+    <rect x="663" y="278" width="14" height="8" rx="3" fill="#b0bde0"/>
+    <line x1="670" y1="316" x2="670" y2="296" stroke="#1a2340" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="670" y1="316" x2="684" y2="322" stroke="#ff6b2b" stroke-width="2"   stroke-linecap="round"/>
+    <line x1="670" y1="289" x2="670" y2="294" stroke="#b0bde0" stroke-width="1.5"/>
+    <line x1="670" y1="338" x2="670" y2="343" stroke="#b0bde0" stroke-width="1.5"/>
+    <line x1="637" y1="316" x2="642" y2="316" stroke="#b0bde0" stroke-width="1.5"/>
+    <line x1="698" y1="316" x2="703" y2="316" stroke="#b0bde0" stroke-width="1.5"/>
+    <circle cx="670" cy="316" r="3" fill="#1a2340"/>
+  </g>
+
+  <!-- CHARACTER 1: Worker with wrench (left) -->
+  <g class="wrench-anim">
+    <!-- wrench -->
+    <g transform="translate(58,95) rotate(-20)">
+      <rect x="0" y="0" width="12" height="80" rx="5" fill="#9e9e9e"/>
+      <path d="M-8,-6 Q0,-20 16,-16 L18,0 Q10,8 0,6 Z"   fill="#9e9e9e"/>
+      <path d="M-4,74 Q0,88 16,84 L18,70 Q10,62 0,66 Z"  fill="#9e9e9e"/>
+      <ellipse cx="6" cy="40" rx="3" ry="3" fill="#bdbdbd"/>
+    </g>
+    <!-- helmet -->
+    <ellipse cx="96" cy="358" rx="18" ry="10" fill="#ffc107"/>
+    <rect    x="80"  y="358" width="32" height="6" rx="2" fill="#ff8f00"/>
+    <!-- head -->
+    <ellipse cx="96" cy="372" rx="14" ry="15" fill="#FFCBA4"/>
+    <circle  cx="91" cy="370" r="2" fill="#5d3a1a"/>
+    <circle  cx="101" cy="370" r="2" fill="#5d3a1a"/>
+    <path d="M91,378 Q96,382 101,378" stroke="#5d3a1a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <!-- neck -->
+    <rect x="90" y="384" width="12" height="8" rx="2" fill="#FFCBA4"/>
+    <!-- shirt -->
+    <path d="M76,392 Q80,386 96,390 Q112,386 116,392 L120,440 L72,440 Z" fill="#1565c0"/>
+    <!-- left arm raised -->
+    <path d="M80,396 Q70,380 62,360" stroke="#FFCBA4" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <circle cx="62" cy="358" r="7" fill="#FFCBA4"/>
+    <!-- right arm -->
+    <path d="M112,396 Q118,415 116,438" stroke="#FFCBA4" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <!-- pants -->
+    <path d="M72,440 L74,490 L90,490 L96,465 L102,490 L118,490 L120,440 Z" fill="#1a2b6b"/>
+    <!-- shoes -->
+    <ellipse cx="82"  cy="492" rx="12" ry="5" fill="#333"/>
+    <ellipse cx="110" cy="492" rx="12" ry="5" fill="#333"/>
+  </g>
+
+  <!-- TRAFFIC CONE LEFT -->
+  <g transform="translate(128,440)">
+    <polygon points="20,0 40,60 0,60" fill="#ff6b2b"/>
+    <rect x="2"  y="18" width="36" height="6" rx="2" fill="white" opacity="0.8"/>
+    <rect x="6"  y="36" width="28" height="6" rx="2" fill="white" opacity="0.8"/>
+    <rect x="-4" y="56" width="48" height="8" rx="3" fill="#e65100"/>
+  </g>
+
+  <!-- CHARACTER 2: Engineer woman (center) -->
+  <g transform="translate(360,358)">
+    <ellipse cx="20" cy="10" rx="18" ry="9" fill="#ffc107"/>
+    <rect    x="4"  y="10" width="32" height="6" rx="2" fill="#ff8f00"/>
+    <ellipse cx="20" cy="24" rx="14" ry="15" fill="#c68642"/>
+    <ellipse cx="20" cy="14" rx="14" ry="8"  fill="#3e2723"/>
+    <ellipse cx="8"  cy="22" rx="6"  ry="12" fill="#3e2723"/>
+    <circle  cx="15" cy="22" r="2" fill="#3e1a00"/>
+    <circle  cx="25" cy="22" r="2" fill="#3e1a00"/>
+    <path d="M15,30 Q20,34 25,30" stroke="#3e1a00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <rect x="14" y="36" width="12" height="8" rx="2" fill="#c68642"/>
+    <path d="M2,44 Q8,38 20,42 Q32,38 38,44 L42,90 L-2,90 Z" fill="#f5f5f5"/>
+    <path d="M-2,90 L-6,140 L46,140 L42,90 Z" fill="#4a148c"/>
+    <!-- clipboard -->
+    <rect x="34" y="50" width="24" height="30" rx="3" fill="#fff3e0" stroke="#ff6b2b" stroke-width="1.5"/>
+    <rect x="37" y="54" width="18" height="3"  rx="1" fill="#ff6b2b" opacity="0.6"/>
+    <rect x="37" y="60" width="14" height="2"  rx="1" fill="#bdbdbd"/>
+    <rect x="37" y="65" width="16" height="2"  rx="1" fill="#bdbdbd"/>
+    <rect x="37" y="70" width="10" height="2"  rx="1" fill="#bdbdbd"/>
+    <!-- arms -->
+    <path d="M4,50 Q-8,52 -14,46" stroke="#c68642" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="-15" cy="44" r="6" fill="#c68642"/>
+    <path d="M36,50 Q44,50 46,58" stroke="#c68642" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <!-- legs -->
+    <rect x="4"  y="140" width="16" height="40" rx="6" fill="#c68642"/>
+    <rect x="22" y="140" width="16" height="40" rx="6" fill="#c68642"/>
+    <ellipse cx="12" cy="182" rx="12" ry="5" fill="#1a1a1a"/>
+    <ellipse cx="30" cy="182" rx="12" ry="5" fill="#1a1a1a"/>
+  </g>
+
+  <!-- CHARACTER 3: Dev sitting on monitor -->
+  <g class="float-group" transform="translate(450,120)">
+    <path d="M12,50 Q10,80 6,100"  stroke="#4fc3f7" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M28,50 Q30,80 36,100" stroke="#4fc3f7" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <ellipse cx="4"  cy="102" rx="9" ry="5" fill="#ff6b2b"/>
+    <ellipse cx="38" cy="102" rx="9" ry="5" fill="#ff6b2b"/>
+    <path d="M4,20 Q8,14 20,18 Q32,14 36,20 L38,54 L2,54 Z" fill="#ff6b2b"/>
+    <ellipse cx="20" cy="10" rx="14" ry="15" fill="#FFCBA4"/>
+    <path d="M7,4 Q20,-6 33,4 Q34,12 20,-2 Q6,12 7,4 Z" fill="#5d3a1a"/>
+    <circle cx="15" cy="9"  r="2" fill="#5d3a1a"/>
+    <circle cx="25" cy="9"  r="2" fill="#5d3a1a"/>
+    <path d="M15,17 Q20,21 25,17" stroke="#5d3a1a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="20" cy="-2" rx="16" ry="6" fill="#1a2340"/>
+    <rect x="4" y="-6" width="32" height="10" rx="5" fill="#1a2340"/>
+    <rect x="18" y="-10" width="8" height="4" rx="2" fill="#1a2340"/>
+    <path d="M4,26 Q-4,36 -2,50"  stroke="#FFCBA4" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="-2" cy="52" r="6" fill="#FFCBA4"/>
+    <path d="M36,26 Q44,30 42,14" stroke="#FFCBA4" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <!-- laptop -->
+    <rect x="-8" y="44" width="36" height="22" rx="3" fill="#1a2340"/>
+    <rect x="-5" y="47" width="30" height="16" rx="2" fill="#243060"/>
+    <rect x="-2" y="50" width="16" height="3"  rx="1" fill="#4fc3f7" opacity="0.8"/>
+    <rect x="-2" y="56" width="10" height="2"  rx="1" fill="#ff6b2b" opacity="0.7"/>
+    <rect x="-2" y="61" width="20" height="2"  rx="1" fill="#80cbc4" opacity="0.6"/>
+  </g>
+
+  <!-- BARRICADE -->
+  <g transform="translate(490,390)">
+    <line x1="10" y1="50" x2="-4"  y2="90" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/>
+    <line x1="80" y1="50" x2="94"  y2="90" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/>
+    <line x1="20" y1="70" x2="6"   y2="90" stroke="#8d6e63" stroke-width="3" stroke-linecap="round"/>
+    <line x1="70" y1="70" x2="84"  y2="90" stroke="#8d6e63" stroke-width="3" stroke-linecap="round"/>
+    <rect x="0" y="0" width="90" height="52" rx="4" fill="white" stroke="#e0e0e0" stroke-width="1"/>
+    <clipPath id="bc">
+      <rect x="0" y="0" width="90" height="52" rx="4"/>
+    </clipPath>
+    <g clip-path="url(#bc)">
+      <rect x="-10" y="0" width="20" height="52" fill="#ff6b2b"/>
+      <rect x="14"  y="0" width="20" height="52" fill="white"/>
+      <rect x="38"  y="0" width="20" height="52" fill="#ff6b2b"/>
+      <rect x="62"  y="0" width="20" height="52" fill="white"/>
+      <rect x="86"  y="0" width="20" height="52" fill="#ff6b2b"/>
+    </g>
+    <rect x="10" y="6" width="70" height="36" rx="4" fill="#ffc107"/>
+    <text x="45" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#333" font-family="Arial">UNDER</text>
+    <text x="45" y="36" text-anchor="middle" font-size="8"  font-weight="700" fill="#555" font-family="Arial">CONSTRUCTION</text>
+  </g>
+
+  <!-- TRAFFIC CONE RIGHT -->
+  <g transform="translate(618,440)">
+    <polygon points="20,0 40,60 0,60" fill="#ff6b2b"/>
+    <rect x="2"  y="18" width="36" height="6" rx="2" fill="white" opacity="0.8"/>
+    <rect x="6"  y="36" width="28" height="6" rx="2" fill="white" opacity="0.8"/>
+    <rect x="-4" y="56" width="48" height="8" rx="3" fill="#e65100"/>
+  </g>
+
+  <!-- chevron hint bottom -->
+  <path d="M382,514 L390,522 L398,514" stroke="#b0bde0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>
+</div>
+
+<div class="text-block">
+  <h1>We're Building Something Great</h1>
+  <p class="sub">Our website is currently under construction. We'll be back soon.</p>
+  <div class="dots-loader">
+    <span class="dot1"></span>
+    <span class="dot2"></span>
+    <span class="dot3"></span>
+  </div>
+</div>
+
+</body>
+</html>

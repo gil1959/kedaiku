@@ -1,0 +1,7 @@
+<!-- Event snippet for Website sale conversion page -->
+<script>
+  gtag('event', 'conversion', {
+      'send_to': 'AW-11373145995/leLdCMrUuPAYEIvfka8q',
+      'transaction_id': ''
+  });
+</script>
