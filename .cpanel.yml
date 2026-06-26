@@ -2,4 +2,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/kedaiku/public_html/
-    - /bin/cp -R * $DEPLOYPATH
+    - /usr/bin/rsync -avz --exclude '.git' ./ $DEPLOYPATH
